@@ -14,6 +14,10 @@ on:
 
 jobs:
   node:
+    # Make the base timezone explicit; DST tests still switch and restore it.
+    # On Windows, deleting an initially unset TZ need not restore Date/Intl together.
+    env:
+      TZ: UTC
     strategy:
       fail-fast: false
       matrix:

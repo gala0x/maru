@@ -60,13 +60,13 @@ if [[ -n "${APPLE_SIGNING_IDENTITY:-}" ]]; then
   echo "==> all three checks passed"
 fi
 
-# The updater manifest. GitHub's /releases/latest/download/latest.json is
-# the endpoint baked into the app; upload this file plus the .tar.gz with
-# every release, tagged v<version>.
+# Stable public updater feed at getmaru.app/updates/latest.json. Deploy the
+# checked versioned release assets and source to Pages before making this
+# manifest the latest GitHub release.
 VERSION=$(node -p "require('./package.json').version")
 TARBALL=$(ls src-tauri/target/release/bundle/macos/*.app.tar.gz | head -1)
 SIG=$(cat "${TARBALL}.sig")
-URL="https://github.com/galangster/maru/releases/download/v${VERSION}/$(basename "$TARBALL")"
+URL="https://getmaru.app/downloads/${VERSION}/$(basename "$TARBALL")"
 
 # The platform keys are READ OFF THE BINARY, never assumed.
 #
