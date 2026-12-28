@@ -36,8 +36,7 @@ The workflow performs these operations:
 8. GitHub attests the DMG, `.app.tar.gz`, `.sig`, and `latest.json`.
 9. The workflow uploads those four files and `SHA256SUMS.txt` to the release.
 
-The job creates a release when the tag has no release. If a release already
-exists, the job replaces its assets with the files from the tagged build.
+The job creates a **prerelease**, never the latest release, and refuses to overwrite existing named assets. Stable updates are promoted only after the public Pages feed is verified.
 
 ## Unsigned bundle digest
 
@@ -74,7 +73,7 @@ Compare the first value with the value in `SHA256SUMS.txt`.
 Download an artifact and run:
 
 ```bash
-gh attestation verify ./Maru_0.1.7_aarch64.dmg --repo galangster/maru
+gh attestation verify ./Maru_0.1.7_aarch64.dmg --repo gala0x/maru
 ```
 
 Replace the filename when you verify another release or artifact.
@@ -101,3 +100,38 @@ The script verifies the code signature, notarization ticket, and Gatekeeper
 result. It prints the four files that belong on the matching `v*` release.
 Upload them with `gh release upload`. Record why the automated workflow was
 unavailable in the release notes.
+
+
+## Stable download and update transport
+
+`https://getmaru.app/updates/latest.json` is the canonical macOS updater feed.
+The existing Tauri public key must not change. Stable release files are served
+under `https://getmaru.app/downloads/<version>/` and do not depend on public
+GitHub repository visibility. The development repository can be private; the
+corresponding source of each downloadable version remains available under AGPL-3.0.
+
+1. Build from the exact approved release commit, verify app and installer
+   signatures/notarization, and verify the update archive against the existing
+   public key. A release may not overwrite a previously pinned asset. Use a new
+   version instead. The staged 0.1.11 transport-only release was built from
+   0.1.10 with only the endpoint, docs link, version and tag CI exclusion changed.
+   The next ordinary macOS release must have a new version, at least 0.1.12.
+2. Publish as a prerelease, not latest. Keep all existing download paths active.
+3. Pin the exact tag commit and SHA-256 of every downloadable file in
+   `site-downloads.json`. Keep old release records/source for compatibility.
+   The Pages workflow obtains only allowlisted signed release files with the
+   repository token, verifies file hashes, then exports the exact tagged source
+   using `git archive`; it must never export main or the private working tree.
+4. Validate the generated Pages site locally and after deploy. Confirm the
+   active update version, platform, signature and every asset/source destination
+   on the actual public domain. The source archive must include the license,
+   build scripts, dependency locks and other corresponding source.
+5. Only then promote the staged release to stable/latest. Keep legacy GitHub
+   Releases accessible during the migration window; old clients hardcode that
+   URL. Aggregate downloads are not proof all installed clients have updated.
+   If the repo becomes private, clients that did not take the transition must
+   manually reinstall from getmaru.app. Do not claim that every old updater
+   continues working.
+
+The Windows preview from 0.1.10 is retained as its own version and is not
+represented as a newly signed Windows 0.1.11 build.

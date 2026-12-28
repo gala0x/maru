@@ -127,7 +127,7 @@ function FirstAgentGuide() {
       </ol>
       <button
         type="button"
-        onClick={() => void openExternalUrl('https://github.com/galangster/maru/blob/main/docs/CONNECT-AN-AGENT.md')}
+        onClick={() => void openExternalUrl('https://getmaru.app/docs/connect-an-agent.html')}
         className={textButtonClass('default', 'w-fit')}
       >
         The full guide, other clients included

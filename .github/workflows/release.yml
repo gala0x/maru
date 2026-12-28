@@ -2,7 +2,8 @@ name: macOS release
 
 on:
   push:
-    tags: ['v*']
+    # 0.1.11 is locally signed; don't start competing release jobs.
+    tags: ['v*', '!v0.1.11']
 
 permissions:
   contents: write
@@ -153,8 +154,10 @@ jobs:
         run: |
           set -euo pipefail
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" release-artifacts/* --clobber
+            test "$(gh release view "$GITHUB_REF_NAME" --json isPrerelease --jq .isPrerelease)" = true
+            # Never replace immutable assets once the public feed pins their hashes.
+            gh release upload "$GITHUB_REF_NAME" release-artifacts/*
           else
             gh release create "$GITHUB_REF_NAME" release-artifacts/* \
-              --verify-tag --generate-notes --title "$GITHUB_REF_NAME"
+              --verify-tag --generate-notes --title "$GITHUB_REF_NAME" --prerelease --latest=false
           fi

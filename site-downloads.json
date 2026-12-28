@@ -1,0 +1,28 @@
+{
+  "repository": "gala0x/maru",
+  "current": "0.1.11",
+  "releases": {
+    "0.1.10": {
+      "commit": "9233aab9b3acdde39b4d2d7aff33bcb92cbfdb31",
+      "assets": {
+        "latest.json": "5589b85ce14cb8f964d62a5e667122d7404e23c5007e35784ccb2d0abe274379",
+        "Maru.app.tar.gz": "fd534a7a7967ce9cc783f45d08ae811898607baa3fafe151ce250e51b3abc6d7",
+        "Maru.app.tar.gz.sig": "1aa7434a31e87d59ca4c8a73f96f9e54e51bf54f699282a83a96f0e711d95856",
+        "Maru_0.1.10_aarch64.dmg": "18f91f02078fbfffb3c259a1dc3d37fa9af38e97766cbae5dacc92af9a896c92",
+        "Maru_0.1.10_x64-setup.exe": "9faf09b50bf4a3e3426045bdc15c2890b63d43b6e706c21c473712f7a280c3d3",
+        "Maru_0.1.10_x64_en-US.msi": "4cf020eb6a0773ffbcc931bf30fb3406e0e350f0a02fd94811fe9ab71cc90323",
+        "SHA256SUMS.txt": "168202e4f91e970ce5a76112a06f9713d05429d5925db24fc6a4dd6dd29b6de1"
+      }
+    },
+    "0.1.11": {
+      "commit": "1c725881fe854ad5fccc5ee77afa8b482b48ac6e",
+      "assets": {
+        "Maru.app.tar.gz": "7c323a42c2ef3b1438f06a78fc6eb3d870d0bc28f00992239050b543d6399a19",
+        "Maru.app.tar.gz.sig": "3b90d0d023698924630666118e52d3b3d3266d0ec0efd96cefa9b4e08d41f95d",
+        "Maru_0.1.11_aarch64.dmg": "edc2bee2f8bacae1f8b0d59534c0cc3888a1f1fc6c50dbed90ee7d74499c7405",
+        "SHA256SUMS.txt": "06c939410d63cfcf3beb67b0debce17d4b2b6a759a66106f8f3811dbe18855df",
+        "latest.json": "3b0c4cb104eb4e45d08330091210592cecfc2c5b190225a96a659f51e49af4e0"
+      }
+    }
+  }
+}
