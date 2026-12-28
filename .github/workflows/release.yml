@@ -2,7 +2,8 @@ name: macOS release
 
 on:
   push:
-    tags: ['v*']
+    # 0.1.11 is a locally signed Mac-only transport transition; do not overwrite its staged assets.
+    tags: ['v*', '!v0.1.11']
 
 permissions:
   contents: write

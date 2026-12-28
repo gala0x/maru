@@ -3,7 +3,8 @@ name: Windows build
 on:
   workflow_dispatch:
   push:
-    tags: ['v*']
+    # 0.1.11 is a locally signed Mac-only transport transition; do not overwrite its staged assets.
+    tags: ['v*', '!v0.1.11']
 
 jobs:
   windows:
